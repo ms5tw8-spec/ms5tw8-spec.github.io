@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TikTok 授權｜ig-auto</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>TikTok 授權</h1>
+<p id="msg">讀取中…</p>
+<p><input id="code" readonly style="width:100%;font-size:1rem;padding:8px;display:none"></p>
+<p><button id="copy" style="display:none;font-size:1rem;padding:8px 16px">複製授權碼</button></p>
+<p class="muted">這個頁面只把授權碼顯示在你自己的瀏覽器裡，不會傳到任何伺服器。請複製後貼回終端機。</p>
+<script>
+const q = new URLSearchParams(location.search);
+const msg = document.getElementById('msg'), box = document.getElementById('code'), btn = document.getElementById('copy');
+if (q.get('code')) {
+  msg.textContent = '授權成功！請複製下面的授權碼，貼回終端機（授權碼幾分鐘內有效）。';
+  box.value = q.get('code') + '|' + (q.get('state') || '');
+  box.style.display = btn.style.display = 'block';
+  btn.onclick = () => { box.select(); navigator.clipboard.writeText(box.value); btn.textContent = '已複製'; };
+  history.replaceState(null, '', location.pathname);
+} else {
+  msg.textContent = '沒有拿到授權碼：' + (q.get('error_description') || q.get('error') || '請回終端機重新執行。');
+}
+</script>
+</body>
+</html>
